@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secret Valentine</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(135deg,#ff4b91,#ff8cc6);
+    color:white;
+}
+
+.password-box{
+    text-align:center;
+}
+
+input{
+    padding:10px;
+    border:none;
+    border-radius:20px;
+    margin-top:10px;
+    width:200px;
+    text-align:center;
+}
+
+button{
+    padding:10px 20px;
+    border:none;
+    border-radius:20px;
+    margin-top:10px;
+    cursor:pointer;
+}
+
+.card{
+    display:none;
+    background:#ff7fbf;
+    padding:30px;
+    border-radius:20px;
+    width:320px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.card img{
+    width:90px;
+    height:90px;
+    border-radius:50%;
+    border:3px solid white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="password-box" id="passwordScreen">
+    <h2>Enter Secret Password ❤️</h2>
+    <input type="password" id="passwordInput" placeholder="Enter Password">
+    <br>
+    <button onclick="checkPassword()">Unlock</button>
+    <p id="error" style="display:none;">Wrong Password 💔</p>
+</div>
+
+<div class="card" id="valentineCard">
+
+    <img src="https://i.imgur.com/2WZtOD6.png">
+
+    <h2>Hey My Love 💖</h2>
+
+    <p>
+        Every smile of yours feels like home.
+        Every moment with you feels like magic.
+        And today... I just have one important question.
+    </p>
+
+    <h3>Will you be my Valentine? ❤️</h3>
+
+    <button onclick="yesClick()">Yes ❤️</button>
+    <button id="noBtn">No 💔</button>
+
+</div>
+
+<script>
+const correctPassword = "9575";
+
+function checkPassword(){
+    let input = document.getElementById("passwordInput").value;
+
+    if(input === correctPassword){
+        document.getElementById("passwordScreen").style.display = "none";
+        document.getElementById("valentineCard").style.display = "block";
+    } else {
+        document.getElementById("error").style.display = "block";
+    }
+}
+
+function yesClick(){
+    alert("Yayyyy ❤️ I Love You So Much!");
+}
+
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover", ()=>{
+    noBtn.style.position="absolute";
+    noBtn.style.top = Math.random()*300 + "px";
+    noBtn.style.left = Math.random()*300 + "px";
+});
+</script>
+
+</body>
+</html>
